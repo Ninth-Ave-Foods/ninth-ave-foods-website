@@ -81,7 +81,7 @@ function renderField(label: string, value: any): JSX.Element {
   if (value === null || value === undefined || value === "") {
     return (
       <View>
-        {label && <Text style={styles.label}>{label}</Text>}
+        {label ? <Text style={styles.label}>{label}</Text> : null}
         <Text>Not provided</Text>
       </View>
     );
@@ -91,7 +91,7 @@ function renderField(label: string, value: any): JSX.Element {
   if (Array.isArray(value)) {
     return (
       <View>
-        {label && <Text style={styles.label}>{label}</Text>}
+        {label ? <Text style={styles.label}>{label}</Text> : null}
         {value.length === 0 ? (
           <Text>Not provided</Text>
         ) : (
@@ -109,7 +109,7 @@ function renderField(label: string, value: any): JSX.Element {
   if (typeof value === "object") {
     return (
       <View style={styles.section}>
-        {label && <Text style={styles.label}>{label}</Text>}
+        {label ? <Text style={styles.label}>{label}</Text> : null}
         {renderObject(value)}
       </View>
     );
@@ -118,7 +118,7 @@ function renderField(label: string, value: any): JSX.Element {
   // Handle strings, numbers, booleans, etc.
   return (
     <View>
-      {label && <Text style={styles.label}>{label}</Text>}
+      {label ? <Text style={styles.label}>{label}</Text> : null}
       <Text>{renderValue(value)}</Text>
     </View>
   );

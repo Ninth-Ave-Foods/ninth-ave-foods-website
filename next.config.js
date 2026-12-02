@@ -19,6 +19,15 @@ const nextConfig = {
     SANITY_DATASET: process.env.SANITY_DATASET || "",
   },
 
+  experimental: {
+    serverComponentsExternalPackages: ["pdfkit"],
+    outputFileTracingIncludes: {
+      "/api/send-employee-application": [
+        "./node_modules/pdfkit/js/standard-fonts/**/*",
+      ],
+    },
+  },
+
   webpack: (config, { dev }) => {
     config.devtool = dev ? "eval-source-map" : "source-map";
     return config;
