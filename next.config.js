@@ -1,4 +1,5 @@
 const config = require("./src/config/config.json");
+const pdfkitFonts = ["./node_modules/pdfkit/js/standard-fonts/**/*"];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -22,9 +23,9 @@ const nextConfig = {
   experimental: {
     serverComponentsExternalPackages: ["pdfkit"],
     outputFileTracingIncludes: {
-      "/api/send-employee-application": [
-        "./node_modules/pdfkit/js/standard-fonts/**/*",
-      ],
+      "/api/send-employee-application": pdfkitFonts,
+      "/studio": pdfkitFonts,
+      "/studio/**": pdfkitFonts,
     },
   },
 
