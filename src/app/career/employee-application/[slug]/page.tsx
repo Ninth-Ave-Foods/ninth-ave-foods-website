@@ -4,16 +4,23 @@ import {
   getEmployeePageContent,
   getJobSanpshot,
 } from "@/app/sanity/sanity.query";
+import { notFound } from "next/navigation";
 
 const EmployeeApplication = async ({
   params,
   searchParams,
 }: {
   params: { slug: string };
-  searchParams: { [key: string]: string };
+  searchParams: { _id?: string | string[] };
 }) => {
+  const jobId = searchParams._id;
+
+  if (typeof jobId !== "string" || !jobId.trim()) {
+    notFound();
+  }
+
   const employeeApplication = await getEmployeePageContent();
-  const jobSnapshot = await getJobSanpshot(searchParams._id);
+  const jobSnapshot = await getJobSanpshot(jobId);
 
   return (
     <>
@@ -39,18 +46,18 @@ const EmployeeApplication = async ({
         </div>
 
         <div className="text-center pb-8 pt-10">
-          <h4 className=" text-dark-grey">{searchParams.jobTitle}</h4>
-          <p className="text-dark-grey text-lg"> {searchParams.location}</p>
+          <h4 className=" text-dark-grey">{jobSnapshot.jobTitle}</h4>
+          <p className="text-dark-grey text-lg"> {jobSnapshot.jobLocation}</p>
         </div>
 
         <div className="lg:col-8 md:col-11 col-9 mx-auto">
           <p className="mx-auto pb-10">{employeeApplication.formDescription}</p>
           <p className="text-dark-grey pb-10">
             <span className="font-bold">Job Description: </span>
-            {searchParams.jobDescription}
+            {jobSnapshot.jobDescription}
           </p>
           <EmployeeApplicationForm
-            jobPositionID={searchParams._id}
+            jobPositionID={jobId}
             jobTitle={jobSnapshot.jobTitle}
             jobLocation={jobSnapshot.jobLocation}
           ></EmployeeApplicationForm>
