@@ -158,6 +158,7 @@ export async function getJobSanpshot(jobPositionID: string) {
   const jobSnapshot = {
     jobTitle: jobData?.jobTitle || "Unknown title",
     jobLocation: jobData?.location || "Unknown location",
+    jobDescription: jobData?.jobDescription || "Unknown location",
   };
 
   return jobSnapshot;

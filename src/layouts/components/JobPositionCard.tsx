@@ -67,7 +67,7 @@ const JobPositionCard = ({ jobPositions }: JobPositionProps) => {
                   className="bg-primary hover:bg-dark-grey rounded-md p-2 flex justify-center md:w-[220px] w-[120px] text-white font-bold"
                   href={{
                     pathname: `/career/employee-application/${slugify(data.jobTitle)}`,
-                    query: data,
+                    query: { _id: data._id },
                   }}
                 >
                   <p className="md:text-lg text-xs">Apply to this position</p>
