@@ -5,6 +5,7 @@ import ErrorAlert from "@/partials/ErrorAlert";
 import SubmissionMessage from "@/partials/SubmissionMessage";
 import { Dict } from "styled-components/dist/types";
 import { Turnstile } from "@marsidev/react-turnstile";
+import { tree } from "next/dist/build/templates/app-page";
 
 // Dynamic employment experience
 type EmploymentExperience = {
@@ -45,6 +46,7 @@ const EmployeeApplicationForm = ({
   );
   const [phone, setPhone] = useState<string>("");
   const [email, setEmail] = useState<string>("");
+  const [isDeleteExpVisible, setIsDeleteExpVisible] = useState(false);
 
   const [selectedRadioBtn, setSelectedRadioBtn] = useState<Dict>({
     radioSet1: [false, false],
@@ -77,8 +79,22 @@ const EmployeeApplicationForm = ({
     phone3: "",
     phone4: "",
   });
+
+  const createEmptyEmploymentExperience = (): EmploymentExperience => ({
+    nameofEmployer: "",
+    supervisor: "",
+    employerAddress: "",
+    employerPhone: "",
+    dateEmployedFrom: "",
+    dateEmployedTo: "",
+    employerContact: "",
+    jobTitleAndDuties: "",
+    reasonForLeaving: "",
+  });
   const [employmentExperiences, setEmploymentExperiences] =
-    useState<EmploymentExperienceList>([]);
+    useState<EmploymentExperienceList>(() => [
+      createEmptyEmploymentExperience(),
+    ]);
 
   const [isEmploymentCardCreated, setIsEmploymentCardCreated] = useState<
     boolean[]
@@ -97,6 +113,7 @@ const EmployeeApplicationForm = ({
     // Handles case where there is orginally one employment card on page mount
     if (employmentExperiences.length === 1) {
       setIsEmploymentCardCreated([true]);
+      setIsDeleteExpVisible(false);
     }
   }, [employmentExperiences.length]);
 
@@ -406,6 +423,7 @@ const EmployeeApplicationForm = ({
       validateForm();
 
       const newIndex = employmentExperiences.length;
+      setIsDeleteExpVisible(true);
 
       // Add the new employment experience
       setEmploymentExperiences([
@@ -1086,11 +1104,11 @@ const EmployeeApplicationForm = ({
                 EMPLOYMENT EXPERIENCE
               </h5>
               <p>
-                List the names of your present or previous employers in
-                chronological order with present or most recent employer listed
-                first. Be sure to account for all periods of time. If
-                self-employed, give firm name and supply business references.
-                Add additional page if necessary.
+                List your current and previous employers from the past 5 years,
+                starting with your current or most recent employer. Account for
+                all periods of time, including gaps in employment. If you were
+                self-employed, provide your business name and business
+                references. Add an additional page if necessary.
               </p>
               <hr className="w-full h-[1px] bg-dark-grey my-6" />
               <div className="w-full">
@@ -1322,13 +1340,15 @@ const EmployeeApplicationForm = ({
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteExperience(index)}
-                      className="bg-red-500 rounded-md text-white text-md px-4 py-2 mt-4 w-[170px]"
-                    >
-                      Delete Experience
-                    </button>
+                    {isDeleteExpVisible && (
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteExperience(index)}
+                        className="bg-red-500 rounded-md text-white text-md px-4 py-2 mt-4 w-[170px]"
+                      >
+                        Delete Experience
+                      </button>
+                    )}
                   </div>
                 ))}
 
